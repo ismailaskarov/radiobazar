@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Bazar</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="banner" hidden></div>
+<header><pre class="logo">+---------------+
+| RADIO BAZAR<span class="cur">_</span>  |
++---------------+</pre></header>
+<nav><div><a href="#listen">Listen</a><a href="#programme">Programme</a><a href="#archive">Archive</a><a href="#about">About</a></div></nav>
+<main>
+<section id="listen"><h2>Listen</h2>
+<p><button id="play">[ play ]</button> vol <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume"></p>
+<dl><dt>status</dt><dd><b id="live">OFFLINE</b> <span id="stat"></span></dd>
+<dt>now</dt><dd id="now">-</dd><dt>show</dt><dd id="show">-</dd>
+<dt>listeners</dt><dd id="lis">0</dd></dl>
+<h3>Chat <small>(<span id="online">1</span> online)</small></h3>
+<div id="log" aria-live="polite"></div>
+<p id="chaterr" class="dim"></p>
+<form id="form" autocomplete="off"><input id="name" placeholder="username" maxlength="24" aria-label="Username">
+<input id="msg" placeholder="message" maxlength="300" aria-label="Message"><button>[ send ]</button></form>
+</section>
+<section id="programme"><h2>Programme</h2><div class="scroll"><table id="ptable"></table></div></section>
+<section id="archive"><h2>Archive</h2><div class="scroll"><table id="atable"></table></div></section>
+<section id="about"><h2>About</h2>
+<p class="dim">[draft text, adapted from the concept document]</p>
+<p>Radio Bazar is an open, community-based internet radio connecting leftist, queer and international circles in Kaunas and Lithuania.</p>
+<p>We offer a curated contemporary and alternative music programme, talk shows, news and discussions, outside of algorithms.</p>
+<p>Values: honest, open and inclusive, caring, friendly, community connection.</p>
+</section>
+</main>
+<footer>radiobazar.eu.org</footer>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body></html>

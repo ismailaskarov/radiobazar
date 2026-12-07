@@ -1,0 +1,6 @@
+{$DOMAIN} {
+	handle /stream* {
+		reverse_proxy icecast:8000
+	}
+	reverse_proxy app:3000
+}

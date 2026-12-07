@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin</title><link rel="stylesheet" href="style.css"></head>
+<body><main><h2>Moderation</h2>
+<p><input id="tok" type="password" placeholder="admin token"> <button id="go">[ load ]</button> <span id="err" class="dim"></span></p>
+<div id="list"></div><h3>Blocked</h3><div id="blocks"></div></main>
+<script>
+const $=i=>document.getElementById(i);let T=sessionStorage.getItem('tok')||'';$('tok').value=T;
+const api=async(p,m='GET',b)=>{const r=await fetch('/api/admin'+p,{method:m,headers:{Authorization:'Bearer '+T,'Content-Type':'application/json'},body:b&&JSON.stringify(b)});if(!r.ok)throw 0;return r.json()};
+const btn=(t,f)=>{const b=document.createElement('button');b.textContent=`[${t}]`;b.onclick=async()=>{await f();load()};return b};
+async function load(){try{T=$('tok').value;sessionStorage.setItem('tok',T);$('err').textContent='';
+const m=await api('/messages');$('list').replaceChildren(...m.map(x=>{const d=document.createElement('div');
+d.append(`${new Date(x.ts).toLocaleString('en-GB')} ${x.ip.slice(0,6)} <${x.name}> ${x.text} `,
+btn('mute 10m',()=>api('/mute','POST',{id:x.id,minutes:10})),btn('ban',()=>api('/ban','POST',{id:x.id})),btn('del',()=>api('/messages/'+x.id,'DELETE')));return d}));
+const b=await api('/blocks');$('blocks').replaceChildren(...b.map(x=>{const d=document.createElement('div');d.append(`${x.ip} ${x.kind} `,btn('unblock',()=>api('/unblock','POST',{ip:x.ip})));return d}))
+}catch{$('err').textContent='failed (wrong token?)'}}
+$('go').onclick=load;
+</script></body></html>

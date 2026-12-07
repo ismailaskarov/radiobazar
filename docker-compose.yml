@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "true"
+      ICECAST_STATUS_URL: ${ICECAST_STATUS_URL:-http://icecast:8000/status-json.xsl}
+    volumes: ["./data:/app/data"]
+  icecast:   # remove this service if you use AzuraCast instead
+    image: moul/icecast
+    restart: unless-stopped
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD}
+      ICECAST_ADMIN_PASSWORD: ${ICECAST_ADMIN_PASSWORD}
+      ICECAST_RELAY_PASSWORD: ${ICECAST_RELAY_PASSWORD}
+    ports: ["8000:8000"]   # DJs/encoders connect here (BUTT, Mixxx, Liquidsoap)
+  caddy:     # reverse proxy + automatic HTTPS
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment: { DOMAIN: "${DOMAIN:-:80}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+volumes: { caddy_data: {} }
